@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import BigScreenLayout from '@/layouts/BigScreenLayout.vue'
 import ScreenHeader from '@/components/ScreenHeader.vue'
@@ -25,8 +25,13 @@ const activities = computed(() => data.value?.activities ?? [])
 
 const levelClass = (level: string) => `activity-list__item--${level}`
 
-onMounted(() => {
-  store.loadDashboard()
+onMounted(async () => {
+  await store.loadDashboard()
+  store.startRealtime()
+})
+
+onUnmounted(() => {
+  store.stopRealtime()
 })
 </script>
 

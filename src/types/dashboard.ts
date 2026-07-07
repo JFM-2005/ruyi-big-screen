@@ -10,6 +10,7 @@ export interface MetricItem {
 export interface TrendPoint {
   time: string
   value: number
+  orders?: number
 }
 
 export interface CategoryItem {
@@ -44,6 +45,7 @@ export interface ActivityItem {
 }
 
 export interface DashboardData {
+  updatedAt: string
   metrics: MetricItem[]
   trend: TrendPoint[]
   categories: CategoryItem[]

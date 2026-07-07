@@ -22,9 +22,9 @@ function isApiResponse<T>(payload: unknown): payload is ApiResponse<T> {
 }
 
 async function loadLocalMockData(): Promise<DashboardData> {
-  const { dashboardMockData } = await import('@/mocks/dashboardMock')
-  logger.info('Dashboard data loaded from local mock fallback')
-  return dashboardMockData
+  const { nextDashboardFrame } = await import('@/mocks/realtimeDashboardSimulator')
+  logger.info('Dashboard data loaded from local realtime simulator fallback')
+  return nextDashboardFrame()
 }
 
 export async function fetchDashboardData(): Promise<DashboardData> {

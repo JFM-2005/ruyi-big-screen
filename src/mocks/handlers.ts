@@ -1,13 +1,13 @@
 import { http, HttpResponse, delay } from 'msw'
-import { dashboardMockData } from './dashboardMock'
+import { nextDashboardFrame } from './realtimeDashboardSimulator'
 
 export const dashboardHandlers = [
   http.get('/api/dashboard', async () => {
-    await delay(300)
+    await delay(120)
     return HttpResponse.json({
       code: 0,
       message: 'ok',
-      data: dashboardMockData,
+      data: nextDashboardFrame(),
     })
   }),
 ]

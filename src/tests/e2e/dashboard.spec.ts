@@ -2,6 +2,13 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Dashboard Page', () => {
   test('should display title, metrics and charts', async ({ page }) => {
+    const consoleErrors: string[] = []
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        consoleErrors.push(msg.text())
+      }
+    })
+
     await page.goto('/')
 
     await expect(page.getByTestId('page-title')).toHaveText('数据大屏')
@@ -17,5 +24,12 @@ test.describe('Dashboard Page', () => {
 
     const title = await page.title()
     expect(title).toContain('DataBigScreen')
+
+    await page.waitForTimeout(2500)
+
+    await expect(page.getByTestId('page-title')).toBeVisible()
+    await expect(page.getByTestId('metric-card').first()).toBeVisible()
+    await expect(page.getByTestId('hub-chart')).toBeVisible()
+    expect(consoleErrors).toEqual([])
   })
 })

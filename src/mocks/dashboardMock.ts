@@ -1,6 +1,7 @@
 import type { DashboardData } from '@/types/dashboard'
 
 export const dashboardMockData: DashboardData = {
+  updatedAt: new Date().toISOString(),
   metrics: [
     {
       key: 'visits',
