@@ -6,6 +6,7 @@ import { LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { TrendPoint } from '@/types/dashboard'
+import { chartTheme } from '@/utils/chartTheme'
 
 use([LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
 
@@ -17,9 +18,9 @@ const option = computed(() => ({
   backgroundColor: 'transparent',
   tooltip: {
     trigger: 'axis',
-    backgroundColor: 'rgba(0, 30, 60, 0.9)',
-    borderColor: '#00d4ff',
-    textStyle: { color: '#e0f7ff' },
+    backgroundColor: chartTheme.tooltipBg,
+    borderColor: chartTheme.tooltipBorder,
+    textStyle: { color: chartTheme.tooltipText },
   },
   grid: {
     top: 30,
@@ -30,14 +31,14 @@ const option = computed(() => ({
   xAxis: {
     type: 'category',
     data: props.data.map((d) => d.time),
-    axisLine: { lineStyle: { color: 'rgba(0, 212, 255, 0.3)' } },
-    axisLabel: { color: 'rgba(160, 210, 240, 0.7)', fontSize: 11 },
+    axisLine: { lineStyle: { color: chartTheme.axisLine } },
+    axisLabel: { color: chartTheme.axisLabel, fontSize: 11 },
     axisTick: { show: false },
   },
   yAxis: {
     type: 'value',
-    splitLine: { lineStyle: { color: 'rgba(0, 212, 255, 0.1)' } },
-    axisLabel: { color: 'rgba(160, 210, 240, 0.7)', fontSize: 11 },
+    splitLine: { lineStyle: { color: chartTheme.splitLine } },
+    axisLabel: { color: chartTheme.axisLabel, fontSize: 11 },
   },
   series: [
     {
@@ -47,8 +48,8 @@ const option = computed(() => ({
       symbol: 'circle',
       symbolSize: 6,
       data: props.data.map((d) => d.value),
-      lineStyle: { color: '#00d4ff', width: 2 },
-      itemStyle: { color: '#00d4ff' },
+      lineStyle: { color: chartTheme.primary, width: 2 },
+      itemStyle: { color: chartTheme.accent },
       areaStyle: {
         color: {
           type: 'linear',
@@ -57,8 +58,8 @@ const option = computed(() => ({
           x2: 0,
           y2: 1,
           colorStops: [
-            { offset: 0, color: 'rgba(0, 212, 255, 0.35)' },
-            { offset: 1, color: 'rgba(0, 212, 255, 0.02)' },
+            { offset: 0, color: 'rgba(62, 207, 255, 0.32)' },
+            { offset: 1, color: 'rgba(62, 207, 255, 0.02)' },
           ],
         },
       },

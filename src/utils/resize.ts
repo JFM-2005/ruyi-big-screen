@@ -31,4 +31,10 @@ export function applyScale(element: HTMLElement, result: ScaleResult): void {
   element.style.transformOrigin = 'left top'
 }
 
+export function observeResize(element: HTMLElement, callback: () => void): () => void {
+  const observer = new ResizeObserver(callback)
+  observer.observe(element)
+  return () => observer.disconnect()
+}
+
 export { DESIGN_WIDTH, DESIGN_HEIGHT }

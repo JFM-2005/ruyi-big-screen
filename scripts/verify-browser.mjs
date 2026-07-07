@@ -38,7 +38,7 @@ async function verifyDashboard() {
   await page.waitForTimeout(3000)
   await browser.close()
 
-  if (!title?.includes('如意数据大屏') || metricCount < 1 || chartCount < 1) {
+  if (!title?.includes('数据大屏') || metricCount < 1 || chartCount < 1) {
     process.exit(1)
   }
 }

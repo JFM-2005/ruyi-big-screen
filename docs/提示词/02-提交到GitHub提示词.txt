@@ -1,9 +1,9 @@
-你是一个资深 Git 工程师、开源项目维护者和发布流程专家。
+﻿你是一个资深 Git 工程师、开源项目维护者和发布流程专家。
 
-请你帮我把当前项目 RuyiBigScreen 提交到 GitHub。
+请你帮我把当前项目 DataBigScreen 提交到 GitHub。
 
-项目英文名：RuyiBigScreen
-项目中文名：如意数据大屏
+项目英文名：DataBigScreen
+项目中文名：数据大屏
 
 项目定位：
 这是一个公开开源的教学型数据大屏项目，主要用于帮助学生和初学者从 0 到 1 学习如何自己动手制作一个数据可视化大屏。
@@ -123,7 +123,7 @@ git status --short
 6. 提交信息必须清晰、具体，建议使用中文，例如：
 
 ```bash
-git commit -m "初始化如意数据大屏前端项目"
+git commit -m "初始化数据大屏前端项目"
 ```
 
 如果本次只是补充 GitHub 提交提示词，可以使用：
@@ -141,7 +141,7 @@ gh auth status
 如果已登录，并且需要创建公开仓库：
 
 ```bash
-gh repo create DaPengRuYi/RuyiBigScreen --public --source . --remote origin --push
+gh repo create DaPengRuYi/DataBigScreen --public --source . --remote origin --push
 ```
 
 如果远程 origin 已存在，则不要重复创建仓库，直接推送当前分支：

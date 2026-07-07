@@ -6,6 +6,7 @@ import { RadarChart } from 'echarts/charts'
 import { TooltipComponent, LegendComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { RadarItem } from '@/types/dashboard'
+import { chartTheme } from '@/utils/chartTheme'
 
 use([RadarChart, TooltipComponent, LegendComponent, CanvasRenderer])
 
@@ -16,22 +17,22 @@ const props = defineProps<{
 const option = computed(() => ({
   backgroundColor: 'transparent',
   tooltip: {
-    backgroundColor: 'rgba(0, 30, 60, 0.9)',
-    borderColor: '#00d4ff',
-    textStyle: { color: '#e0f7ff' },
+    backgroundColor: chartTheme.tooltipBg,
+    borderColor: chartTheme.tooltipBorder,
+    textStyle: { color: chartTheme.tooltipText },
   },
   radar: {
     indicator: props.data.map((d) => ({ name: d.name, max: 100 })),
     center: ['50%', '52%'],
     radius: '65%',
-    axisName: { color: 'rgba(160, 210, 240, 0.8)', fontSize: 11 },
-    splitLine: { lineStyle: { color: 'rgba(0, 212, 255, 0.15)' } },
+    axisName: { color: chartTheme.axisLabel, fontSize: 11 },
+    splitLine: { lineStyle: { color: chartTheme.splitLine } },
     splitArea: {
       areaStyle: {
-        color: ['rgba(0, 80, 120, 0.1)', 'rgba(0, 40, 80, 0.15)'],
+        color: ['rgba(62, 207, 255, 0.06)', 'rgba(26, 111, 184, 0.1)'],
       },
     },
-    axisLine: { lineStyle: { color: 'rgba(0, 212, 255, 0.2)' } },
+    axisLine: { lineStyle: { color: chartTheme.axisLine } },
   },
   series: [
     {
@@ -40,9 +41,9 @@ const option = computed(() => ({
         {
           value: props.data.map((d) => d.value),
           name: '系统能力',
-          areaStyle: { color: 'rgba(0, 212, 255, 0.25)' },
-          lineStyle: { color: '#00d4ff', width: 2 },
-          itemStyle: { color: '#00ffcc' },
+          areaStyle: { color: 'rgba(62, 207, 255, 0.22)' },
+          lineStyle: { color: chartTheme.primary, width: 2 },
+          itemStyle: { color: chartTheme.accent },
         },
       ],
     },

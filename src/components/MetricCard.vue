@@ -45,35 +45,40 @@ const iconClass = computed(() => `metric-card__icon--${props.metric.icon}`)
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  background: linear-gradient(135deg, rgb(0 80 120 / 20%) 0%, rgb(0 40 80 / 30%) 100%);
-  border: 1px solid rgb(0 212 255 / 20%);
-  border-radius: 4px;
-  box-shadow: inset 0 0 16px rgb(0 180 255 / 6%);
+  background:
+    linear-gradient(135deg, rgb(8 36 68 / 42%) 0%, rgb(4 20 42 / 55%) 100%),
+    radial-gradient(circle at top right, rgb(62 207 255 / 8%) 0%, transparent 55%);
+  border: 1px solid rgb(62 207 255 / 18%);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 18px rgb(62 207 255 / 6%),
+    0 0 12px rgb(62 207 255 / 4%);
 }
 
 .metric-card__icon {
   width: 48px;
   height: 48px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #00d4ff, #0066cc);
-  opacity: 0.9;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--screen-primary), #1a6fb8);
+  opacity: 0.95;
   flex-shrink: 0;
+  box-shadow: 0 0 16px rgb(62 207 255 / 25%);
 }
 
 .metric-card__icon--visits {
-  background: linear-gradient(135deg, #00d4ff, #0088cc);
+  background: linear-gradient(135deg, var(--screen-primary), #1a6fb8);
 }
 
 .metric-card__icon--orders {
-  background: linear-gradient(135deg, #00ffcc, #00aa88);
+  background: linear-gradient(135deg, var(--screen-accent), #2aa893);
 }
 
 .metric-card__icon--users {
-  background: linear-gradient(135deg, #6699ff, #4455cc);
+  background: linear-gradient(135deg, #7eb8ff, #4a66cc);
 }
 
 .metric-card__icon--health {
-  background: linear-gradient(135deg, #ffcc00, #ff8800);
+  background: linear-gradient(135deg, var(--screen-gold), #b8892f);
 }
 
 .metric-card__content {
@@ -84,40 +89,41 @@ const iconClass = computed(() => `metric-card__icon--${props.metric.icon}`)
 .metric-card__label {
   margin: 0 0 4px;
   font-size: 13px;
-  color: rgb(160 210 240 / 80%);
+  color: var(--screen-text-muted);
 }
 
 .metric-card__value {
   margin: 0 0 4px;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
   color: #fff;
   line-height: 1.2;
+  text-shadow: 0 0 16px rgb(62 207 255 / 18%);
 }
 
 .metric-card__unit {
   margin-left: 4px;
   font-size: 14px;
   font-weight: 400;
-  color: rgb(160 210 240 / 70%);
+  color: var(--screen-text-muted);
 }
 
 .metric-card__trend {
   margin: 0;
   font-size: 12px;
-  color: rgb(160 210 240 / 60%);
+  color: var(--screen-text-muted);
 }
 
 .metric-card__trend--up {
-  color: #00ff88;
+  color: var(--screen-success);
 }
 
 .metric-card__trend--down {
-  color: #ff6b6b;
+  color: var(--screen-danger);
 }
 
 .metric-card__trend-label {
   margin-left: 4px;
-  color: rgb(160 210 240 / 50%);
+  color: rgb(168 214 240 / 50%);
 }
 </style>

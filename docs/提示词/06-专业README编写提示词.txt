@@ -1,9 +1,9 @@
-你是一个资深开源项目维护者、技术文档工程师、前端工程师和教学型项目 README 写作专家。
+﻿你是一个资深开源项目维护者、技术文档工程师、前端工程师和教学型项目 README 写作专家。
 
 你现在在一个 Vue 3 + TypeScript + ECharts 数据大屏项目中工作。
 
-项目英文名：RuyiBigScreen
-项目中文名：如意数据大屏
+项目英文名：DataBigScreen
+项目中文名：数据大屏
 
 项目定位：
 这是一个公开开源的教学型数据大屏项目，主要用于帮助学生和初学者从 0 到 1 学习如何自己动手制作一个完整的数据可视化大屏。
@@ -44,7 +44,7 @@ docs/screenshots/dashboard-1920x1080.png
 - playwright.config.ts
 - scripts/capture-dashboard.mjs（如果存在）
 - docs/提示词/01-纯前端数据大屏自动开发提示词.txt
-- docs/提示词/03-如意国风科技蓝中心中枢改造提示词.txt
+- docs/提示词/03-国风科技蓝中心中枢改造提示词.txt
 - docs/提示词/04-模拟实时数据变化效果提示词.txt
 - docs/提示词/05-自动化截图到指定目录提示词.txt
 
@@ -62,7 +62,7 @@ docs/screenshots/dashboard-1920x1080.png
 10. 如果截图文件存在，优先在 README 顶部或项目预览章节引用：
 
 ```md
-![如意数据大屏](docs/screenshots/dashboard-1920x1080.png)
+![数据大屏](docs/screenshots/dashboard-1920x1080.png)
 ```
 
 11. 不要破坏现有代码。
@@ -74,7 +74,7 @@ README 推荐结构：
 请按以下结构编写 README，可以根据实际项目情况微调。
 
 ```md
-# RuyiBigScreen｜如意数据大屏
+# DataBigScreen｜数据大屏
 
 项目一句话介绍。
 
@@ -101,7 +101,7 @@ README 推荐结构：
 - 核心指标卡片
 - 访问趋势
 - 分类占比
-- 如意数据中枢
+- 数据中枢
 - 城市访问排名
 - 能力雷达模型
 - 实时动态与告警
@@ -112,7 +112,7 @@ README 推荐结构：
 - 顶部指标会变化
 - 趋势图会刷新
 - 实时动态会滚动
-- 如意数据中枢节点会变化
+- 数据中枢节点会变化
 - 仍然是前端 mock，不是真实后端
 
 如果还未实现，请写成规划或可扩展方向，不要假装已经完成。
@@ -236,7 +236,7 @@ docs/screenshots/dashboard-1920x1080.png
 1. 项目名称使用：
 
 ```text
-RuyiBigScreen｜如意数据大屏
+DataBigScreen｜数据大屏
 ```
 
 2. 项目可以描述为：

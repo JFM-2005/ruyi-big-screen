@@ -6,6 +6,7 @@ import { BarChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { RankingItem } from '@/types/dashboard'
+import { chartTheme } from '@/utils/chartTheme'
 
 use([BarChart, GridComponent, TooltipComponent, CanvasRenderer])
 
@@ -20,9 +21,9 @@ const option = computed(() => ({
   tooltip: {
     trigger: 'axis',
     axisPointer: { type: 'shadow' },
-    backgroundColor: 'rgba(0, 30, 60, 0.9)',
-    borderColor: '#00d4ff',
-    textStyle: { color: '#e0f7ff' },
+    backgroundColor: chartTheme.tooltipBg,
+    borderColor: chartTheme.tooltipBorder,
+    textStyle: { color: chartTheme.tooltipText },
   },
   grid: {
     top: 10,
@@ -32,15 +33,15 @@ const option = computed(() => ({
   },
   xAxis: {
     type: 'value',
-    splitLine: { lineStyle: { color: 'rgba(0, 212, 255, 0.1)' } },
-    axisLabel: { color: 'rgba(160, 210, 240, 0.7)', fontSize: 11 },
+    splitLine: { lineStyle: { color: chartTheme.splitLine } },
+    axisLabel: { color: chartTheme.axisLabel, fontSize: 11 },
   },
   yAxis: {
     type: 'category',
     data: sortedData.value.map((d) => d.city).reverse(),
     axisLine: { show: false },
     axisTick: { show: false },
-    axisLabel: { color: 'rgba(160, 210, 240, 0.8)', fontSize: 12 },
+    axisLabel: { color: chartTheme.axisLabel, fontSize: 12 },
   },
   series: [
     {
@@ -56,8 +57,8 @@ const option = computed(() => ({
           x2: 1,
           y2: 0,
           colorStops: [
-            { offset: 0, color: '#0066cc' },
-            { offset: 1, color: '#00ffcc' },
+            { offset: 0, color: chartTheme.gradientStart },
+            { offset: 1, color: chartTheme.gradientEnd },
           ],
         },
       },

@@ -34,6 +34,7 @@ describe('dashboardService', () => {
     expect(data.categories.length).toBeGreaterThan(0)
     expect(data.ranking.length).toBeGreaterThan(0)
     expect(data.radar.length).toBeGreaterThan(0)
+    expect(data.hubNodes.length).toBeGreaterThan(0)
     expect(data.activities.length).toBeGreaterThan(0)
     expect(data.metrics[0]?.label).toBe('今日访问量')
   })

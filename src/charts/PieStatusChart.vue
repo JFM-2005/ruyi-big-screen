@@ -6,6 +6,7 @@ import { PieChart } from 'echarts/charts'
 import { TooltipComponent, LegendComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { CategoryItem } from '@/types/dashboard'
+import { chartTheme, pieColors } from '@/utils/chartTheme'
 
 use([PieChart, TooltipComponent, LegendComponent, CanvasRenderer])
 
@@ -13,23 +14,21 @@ const props = defineProps<{
   data: CategoryItem[]
 }>()
 
-const colors = ['#00d4ff', '#00ffcc', '#6699ff', '#ffcc00', '#ff6b9d', '#aa88ff']
-
 const option = computed(() => ({
   backgroundColor: 'transparent',
-  color: colors,
+  color: pieColors,
   tooltip: {
     trigger: 'item',
-    backgroundColor: 'rgba(0, 30, 60, 0.9)',
-    borderColor: '#00d4ff',
-    textStyle: { color: '#e0f7ff' },
+    backgroundColor: chartTheme.tooltipBg,
+    borderColor: chartTheme.tooltipBorder,
+    textStyle: { color: chartTheme.tooltipText },
     formatter: '{b}: {c}% ({d}%)',
   },
   legend: {
     orient: 'vertical',
     right: 10,
     top: 'center',
-    textStyle: { color: 'rgba(160, 210, 240, 0.8)', fontSize: 11 },
+    textStyle: { color: chartTheme.axisLabel, fontSize: 11 },
     itemWidth: 10,
     itemHeight: 10,
   },
@@ -41,7 +40,7 @@ const option = computed(() => ({
       avoidLabelOverlap: true,
       itemStyle: {
         borderRadius: 4,
-        borderColor: 'rgba(0, 20, 40, 0.8)',
+        borderColor: 'rgba(4, 18, 38, 0.85)',
         borderWidth: 2,
       },
       label: { show: false },

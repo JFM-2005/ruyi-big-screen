@@ -1,8 +1,8 @@
 {
-  "name": "ruyi-big-screen",
+  "name": "data-big-screen",
   "private": true,
   "version": "1.0.0",
-  "description": "如意数据大屏 RuyiBigScreen - 教学型数据可视化大屏",
+  "description": "数据大屏 DataBigScreen - 教学型数据可视化大屏",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -11,7 +11,7 @@ type LogTransport = (level: LogLevel, payload: LogPayload) => void
 const isDev = import.meta.env.DEV
 
 const consoleTransport: LogTransport = (level, payload) => {
-  const prefix = `[RuyiBigScreen][${level.toUpperCase()}]`
+  const prefix = `[DataBigScreen][${level.toUpperCase()}]`
   const args: unknown[] = [prefix, payload.message]
 
   if (payload.context) {

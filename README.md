@@ -1,8 +1,8 @@
-# 如意数据大屏 RuyiBigScreen
+# 数据大屏 DataBigScreen
 
 教学型纯前端数据可视化大屏项目，帮助初学者从 0 到 1 学习数据大屏开发。
 
-**仓库地址：** https://github.com/JFM-2005/ruyi-big-screen
+**仓库地址：** https://github.com/JFM-2005/data-big-screen
 
 ## 技术栈
 

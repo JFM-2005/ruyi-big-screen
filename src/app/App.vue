@@ -15,7 +15,7 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #020810;
+  background: var(--screen-bg-deep);
   font-family:
     'Microsoft YaHei',
     'PingFang SC',

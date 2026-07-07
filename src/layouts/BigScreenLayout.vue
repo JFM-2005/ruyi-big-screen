@@ -40,7 +40,9 @@ onUnmounted(() => {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: radial-gradient(ellipse at center, #0a1e3d 0%, #020810 100%);
+  background:
+    radial-gradient(ellipse at center top, rgb(26 78 120 / 28%) 0%, transparent 48%),
+    radial-gradient(ellipse at center, #071a33 0%, var(--screen-bg-deep) 72%);
 }
 
 .big-screen-layout__scale {

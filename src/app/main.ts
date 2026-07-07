@@ -6,7 +6,7 @@ import { isMockMode } from '@/services/dataSource'
 import '@/assets/global.css'
 
 async function bootstrap(): Promise<void> {
-  logger.info('RuyiBigScreen starting...', {
+  logger.info('DataBigScreen starting...', {
     mode: import.meta.env.MODE,
     dataSource: import.meta.env.VITE_DATA_SOURCE,
   })
@@ -21,7 +21,7 @@ async function bootstrap(): Promise<void> {
   app.use(createPinia())
   app.mount('#app')
 
-  logger.info('RuyiBigScreen mounted')
+  logger.info('DataBigScreen mounted')
 }
 
 bootstrap().catch((error) => {

@@ -27,11 +27,13 @@ export interface RadarItem {
   value: number
 }
 
-export interface MapPoint {
+export interface HubNode {
+  id: string
   name: string
   value: number
-  lng: number
-  lat: number
+  coord: [number, number]
+  status: 'good' | 'warning' | 'danger'
+  description: string
 }
 
 export interface ActivityItem {
@@ -47,6 +49,6 @@ export interface DashboardData {
   categories: CategoryItem[]
   ranking: RankingItem[]
   radar: RadarItem[]
-  mapPoints: MapPoint[]
+  hubNodes: HubNode[]
   activities: ActivityItem[]
 }
