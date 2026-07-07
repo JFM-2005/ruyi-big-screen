@@ -15,7 +15,7 @@ async function verifyDashboard() {
     }
   })
 
-  await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' })
+  await page.goto('http://127.0.0.1:10001/', { waitUntil: 'networkidle' })
 
   const title = await page.getByTestId('page-title').textContent()
   const metricCount = await page.getByTestId('metric-card').count()

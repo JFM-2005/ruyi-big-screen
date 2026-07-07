@@ -5,20 +5,31 @@
 }
 
 :root {
-  --screen-bg-deep: #020818;
-  --screen-bg-mid: #071a33;
-  --screen-bg-panel: rgb(6 24 48 / 88%);
-  --screen-primary: #3ecfff;
-  --screen-accent: #5ef0d8;
-  --screen-jade: #6ee7c8;
-  --screen-gold: #d4b86a;
-  --screen-text: #e8f7ff;
-  --screen-text-muted: rgb(168 214 240 / 72%);
-  --screen-border: rgb(62 207 255 / 28%);
-  --screen-glow: rgb(62 207 255 / 35%);
-  --screen-success: #5ef0a8;
-  --screen-warning: #ffd866;
-  --screen-danger: #ff7a9a;
+  /* ① 指挥中心基底 */
+  --screen-bg-deep: #050a14;
+  --screen-bg-mid: #0b1a2e;
+  --screen-bg-panel: rgb(14 28 48 / 78%);
+  --screen-bg-panel-solid: #122845;
+  --screen-bg-header: rgb(11 26 46 / 92%);
+
+  /* ② HUD 霓虹高亮 */
+  --screen-primary: #00d4ff;
+  --screen-accent: #00ffa3;
+  --screen-neon-purple: #7b61ff;
+  --screen-neon-orange: #ff9f43;
+  --screen-text: #e8f4ff;
+  --screen-text-muted: rgb(168 196 224 / 72%);
+  --screen-border: rgb(0 212 255 / 22%);
+  --screen-border-strong: rgb(0 212 255 / 38%);
+  --screen-glow: rgb(0 212 255 / 42%);
+  --screen-glow-purple: rgb(123 97 255 / 35%);
+  --screen-success: #00ffa3;
+  --screen-warning: #ff9f43;
+  --screen-danger: #ff6b8a;
+  --screen-glass-blur: 10px;
+  --screen-radius: 4px;
+  --screen-font-display: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --screen-font-mono: 'Consolas', 'Courier New', monospace;
 }
 
 body {
@@ -26,6 +37,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background: var(--screen-bg-deep);
   color: var(--screen-text);
+  font-family: var(--screen-font-display);
 }
 
 ::-webkit-scrollbar {
@@ -34,10 +46,10 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgb(4 18 38 / 60%);
+  background: rgb(5 10 20 / 60%);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(62 207 255 / 35%);
+  background: rgb(0 212 255 / 30%);
   border-radius: 3px;
 }

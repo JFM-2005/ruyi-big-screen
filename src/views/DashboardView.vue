@@ -56,7 +56,11 @@ onMounted(() => {
           </aside>
 
           <main class="dashboard__center">
-            <BasePanel title="数据中枢" class="dashboard__panel dashboard__panel--hub">
+            <BasePanel
+              title="数据中枢"
+              variant="hero"
+              class="dashboard__panel dashboard__panel--hub"
+            >
               <DataHubChart :data="hubNodes" />
             </BasePanel>
           </main>
@@ -101,13 +105,13 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(circle at 50% 0%, rgb(62 207 255 / 5%) 0%, transparent 42%),
-    linear-gradient(rgb(62 207 255 / 3%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(62 207 255 / 3%) 1px, transparent 1px);
+    radial-gradient(circle at 50% 35%, rgb(0 212 255 / 4%) 0%, transparent 45%),
+    linear-gradient(rgb(0 212 255 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 212 255 / 4%) 1px, transparent 1px);
   background-size:
     auto,
-    40px 40px,
-    40px 40px;
+    48px 48px,
+    48px 48px;
 }
 
 .dashboard__status {
@@ -182,9 +186,9 @@ onMounted(() => {
   gap: 12px;
   padding: 6px 12px;
   font-size: 13px;
-  background: rgb(8 36 68 / 28%);
+  background: rgb(14 28 48 / 45%);
   border-left: 3px solid var(--screen-primary);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 2px 2px 0;
 }
 
 .activity-list__item--success {
@@ -200,30 +204,32 @@ onMounted(() => {
 }
 
 .activity-list__item--info {
-  border-left-color: #7eb8ff;
+  border-left-color: var(--screen-neon-purple);
 }
 
 .activity-list__time {
   flex-shrink: 0;
   width: 70px;
-  font-family: 'Courier New', Courier, monospace;
-  color: rgb(160 210 240 / 60%);
-  font-size: 12px;
+  font-family: var(--screen-font-mono);
+  color: rgb(168 196 224 / 55%);
+  font-size: 11px;
 }
 
 .activity-list__badge {
   flex-shrink: 0;
   padding: 2px 8px;
   font-size: 10px;
+  font-family: var(--screen-font-mono);
   text-transform: uppercase;
   border-radius: 2px;
-  background: rgb(0 80 120 / 40%);
-  color: rgb(160 210 240 / 80%);
+  border: 1px solid var(--screen-border);
+  background: rgb(0 212 255 / 6%);
+  color: rgb(168 196 224 / 80%);
 }
 
 .activity-list__message {
   flex: 1;
-  color: rgb(220 240 255 / 90%);
+  color: rgb(232 244 255 / 88%);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

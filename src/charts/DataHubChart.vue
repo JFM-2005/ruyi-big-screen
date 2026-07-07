@@ -24,8 +24,8 @@ const CENTER_NAME = '数据中枢'
 
 const statusColor = {
   good: chartTheme.accent,
-  warning: chartTheme.gold,
-  danger: '#ff7a9a',
+  warning: chartTheme.orange,
+  danger: chartTheme.primary,
 } as const
 
 const props = defineProps<{
@@ -45,18 +45,13 @@ function buildRing(radius: number, points = 72): [number, number][] {
   })
 }
 
-const mountainLine: [number, number][] = [
-  [4, 14],
-  [14, 24],
-  [24, 18],
-  [34, 28],
-  [44, 20],
-  [54, 30],
-  [64, 22],
-  [74, 28],
-  [84, 18],
-  [94, 24],
-  [96, 14],
+const hudCrossH: [number, number][] = [
+  [8, 50],
+  [92, 50],
+]
+const hudCrossV: [number, number][] = [
+  [50, 8],
+  [50, 92],
 ]
 
 const option = computed(() => {
@@ -87,10 +82,10 @@ const option = computed(() => {
       },
     },
     grid: {
-      top: 12,
-      right: 12,
-      bottom: 12,
-      left: 12,
+      top: 8,
+      right: 8,
+      bottom: 8,
+      left: 8,
     },
     xAxis: {
       type: 'value',
@@ -107,33 +102,37 @@ const option = computed(() => {
     series: [
       {
         type: 'line',
-        data: mountainLine,
+        data: hudCrossH,
         symbol: 'none',
-        lineStyle: {
-          color: 'rgba(62, 207, 255, 0.08)',
-          width: 1.5,
-        },
+        lineStyle: { color: 'rgba(0, 212, 255, 0.06)', width: 1, type: 'dashed' },
         z: 1,
       },
       {
         type: 'line',
-        data: buildRing(36),
+        data: hudCrossV,
         symbol: 'none',
-        lineStyle: {
-          color: 'rgba(94, 240, 216, 0.12)',
-          width: 1,
-          type: 'dashed',
-        },
+        lineStyle: { color: 'rgba(0, 212, 255, 0.06)', width: 1, type: 'dashed' },
+        z: 1,
+      },
+      {
+        type: 'line',
+        data: buildRing(38),
+        symbol: 'none',
+        lineStyle: { color: 'rgba(123, 97, 255, 0.18)', width: 1, type: 'dotted' },
         z: 2,
       },
       {
         type: 'line',
-        data: buildRing(24),
+        data: buildRing(28),
         symbol: 'none',
-        lineStyle: {
-          color: 'rgba(62, 207, 255, 0.18)',
-          width: 1,
-        },
+        lineStyle: { color: 'rgba(0, 212, 255, 0.22)', width: 1 },
+        z: 2,
+      },
+      {
+        type: 'line',
+        data: buildRing(18),
+        symbol: 'none',
+        lineStyle: { color: 'rgba(0, 255, 163, 0.12)', width: 1, type: 'dashed' },
         z: 2,
       },
       {
@@ -143,16 +142,16 @@ const option = computed(() => {
         z: 3,
         effect: {
           show: true,
-          period: 4,
-          trailLength: 0.45,
+          period: 3.5,
+          trailLength: 0.5,
           symbol: 'circle',
-          symbolSize: 4,
+          symbolSize: 5,
           color: chartTheme.accent,
         },
         lineStyle: {
-          color: 'rgba(94, 240, 216, 0.35)',
-          width: 1.2,
-          curveness: 0.08,
+          color: 'rgba(0, 212, 255, 0.28)',
+          width: 1,
+          curveness: 0.06,
         },
       },
       {
@@ -162,62 +161,64 @@ const option = computed(() => {
           value: [...node.coord, node.value],
           itemStyle: { color: statusColor[node.status] },
         })),
-        symbolSize: (val: number[]) => Math.max(10, Math.min(val[2] / 4.5, 22)),
+        symbolSize: (val: number[]) => Math.max(10, Math.min(val[2] / 4.5, 20)),
         showEffectOn: 'render',
         rippleEffect: {
           brushType: 'stroke',
-          scale: 2.8,
-          period: 5,
+          scale: 2.5,
+          period: 4,
         },
         label: {
           show: true,
           formatter: '{b}',
           position: 'top',
-          color: 'rgba(220, 245, 255, 0.92)',
-          fontSize: 11,
+          color: 'rgba(232, 244, 255, 0.9)',
+          fontSize: 10,
         },
         itemStyle: {
-          shadowBlur: 14,
-          shadowColor: 'rgba(94, 240, 216, 0.35)',
+          shadowBlur: 16,
+          shadowColor: 'rgba(0, 255, 163, 0.35)',
         },
         z: 4,
+      },
+      {
+        type: 'scatter',
+        data: [{ name: CENTER_NAME, value: [...CENTER, 100] }],
+        symbolSize: 58,
+        itemStyle: {
+          color: 'rgba(0, 212, 255, 0.06)',
+          borderColor: 'rgba(123, 97, 255, 0.45)',
+          borderWidth: 1.5,
+          shadowBlur: 20,
+          shadowColor: 'rgba(0, 212, 255, 0.35)',
+        },
+        z: 3,
       },
       {
         type: 'effectScatter',
         name: CENTER_NAME,
         data: [{ name: CENTER_NAME, value: [...CENTER, 100] }],
-        symbolSize: 36,
+        symbolSize: 34,
         showEffectOn: 'render',
         rippleEffect: {
           brushType: 'stroke',
-          scale: 4.5,
-          period: 3,
+          scale: 5,
+          period: 2.8,
         },
         label: {
           show: true,
           formatter: CENTER_NAME,
           position: 'inside',
           color: '#fff',
-          fontSize: 12,
+          fontSize: 11,
           fontWeight: 'bold',
         },
         itemStyle: {
           color: chartTheme.primary,
-          shadowBlur: 24,
-          shadowColor: 'rgba(62, 207, 255, 0.65)',
+          shadowBlur: 28,
+          shadowColor: 'rgba(0, 212, 255, 0.75)',
         },
         z: 5,
-      },
-      {
-        type: 'scatter',
-        data: [{ name: CENTER_NAME, value: [...CENTER, 100] }],
-        symbolSize: 52,
-        itemStyle: {
-          color: 'rgba(62, 207, 255, 0.08)',
-          borderColor: 'rgba(212, 184, 106, 0.35)',
-          borderWidth: 1,
-        },
-        z: 2,
       },
     ],
   }

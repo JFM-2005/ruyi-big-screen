@@ -19,17 +19,17 @@ const option = computed(() => ({
   tooltip: {
     backgroundColor: chartTheme.tooltipBg,
     borderColor: chartTheme.tooltipBorder,
-    textStyle: { color: chartTheme.tooltipText },
+    textStyle: { color: chartTheme.tooltipText, fontSize: 12 },
   },
   radar: {
     indicator: props.data.map((d) => ({ name: d.name, max: 100 })),
     center: ['50%', '52%'],
-    radius: '65%',
-    axisName: { color: chartTheme.axisLabel, fontSize: 11 },
+    radius: '62%',
+    axisName: { color: chartTheme.axisLabel, fontSize: 10 },
     splitLine: { lineStyle: { color: chartTheme.splitLine } },
     splitArea: {
       areaStyle: {
-        color: ['rgba(62, 207, 255, 0.06)', 'rgba(26, 111, 184, 0.1)'],
+        color: ['rgba(0, 212, 255, 0.04)', 'rgba(123, 97, 255, 0.06)'],
       },
     },
     axisLine: { lineStyle: { color: chartTheme.axisLine } },
@@ -41,7 +41,7 @@ const option = computed(() => ({
         {
           value: props.data.map((d) => d.value),
           name: '系统能力',
-          areaStyle: { color: 'rgba(62, 207, 255, 0.22)' },
+          areaStyle: { color: 'rgba(0, 212, 255, 0.18)' },
           lineStyle: { color: chartTheme.primary, width: 2 },
           itemStyle: { color: chartTheme.accent },
         },

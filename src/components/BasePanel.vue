@@ -1,16 +1,21 @@
 <script setup lang="ts">
-defineProps<{
-  title: string
-}>()
+withDefaults(
+  defineProps<{
+    title: string
+    variant?: 'default' | 'hero'
+  }>(),
+  { variant: 'default' },
+)
 </script>
 
 <template>
-  <section class="base-panel">
+  <section class="base-panel" :class="{ 'base-panel--hero': variant === 'hero' }">
     <span class="base-panel__corner base-panel__corner--tl" />
     <span class="base-panel__corner base-panel__corner--tr" />
     <span class="base-panel__corner base-panel__corner--bl" />
     <span class="base-panel__corner base-panel__corner--br" />
     <header class="base-panel__header">
+      <span class="base-panel__bar" />
       <span class="base-panel__decor base-panel__decor--left" />
       <h3 class="base-panel__title">{{ title }}</h3>
       <span class="base-panel__decor base-panel__decor--right" />
@@ -27,32 +32,40 @@ defineProps<{
   display: flex;
   flex-direction: column;
   height: 100%;
-  background:
-    linear-gradient(135deg, rgb(8 30 58 / 88%) 0%, rgb(4 16 34 / 92%) 100%),
-    repeating-linear-gradient(
-      90deg,
-      rgb(62 207 255 / 3%) 0,
-      rgb(62 207 255 / 3%) 1px,
-      transparent 1px,
-      transparent 24px
-    );
+  background: var(--screen-bg-panel);
+  backdrop-filter: blur(var(--screen-glass-blur));
   border: 1px solid var(--screen-border);
-  border-radius: 6px;
+  border-radius: var(--screen-radius);
   box-shadow:
-    inset 0 0 24px rgb(62 207 255 / 8%),
-    0 0 18px rgb(62 207 255 / 6%),
-    0 4px 24px rgb(0 0 0 / 40%);
+    inset 0 1px 0 rgb(255 255 255 / 4%),
+    inset 0 0 20px rgb(0 212 255 / 4%),
+    0 4px 24px rgb(0 0 0 / 45%);
   overflow: hidden;
+}
+
+.base-panel--hero {
+  border-color: var(--screen-border-strong);
+  box-shadow:
+    inset 0 0 32px rgb(0 212 255 / 6%),
+    0 0 28px var(--screen-glow),
+    0 0 48px var(--screen-glow-purple),
+    0 4px 32px rgb(0 0 0 / 50%);
 }
 
 .base-panel__corner {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: var(--screen-accent);
+  width: 10px;
+  height: 10px;
+  border-color: var(--screen-primary);
   border-style: solid;
-  opacity: 0.75;
+  opacity: 0.9;
   pointer-events: none;
+  z-index: 2;
+}
+
+.base-panel--hero .base-panel__corner {
+  border-color: var(--screen-accent);
+  box-shadow: 0 0 6px var(--screen-glow);
 }
 
 .base-panel__corner--tl {
@@ -84,26 +97,54 @@ defineProps<{
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 10px 16px;
-  background: linear-gradient(90deg, transparent, rgb(62 207 255 / 10%), transparent);
-  border-bottom: 1px solid rgb(62 207 255 / 14%);
+  padding: 0 16px;
+  height: 38px;
+  background: var(--screen-bg-header);
+  border-bottom: 1px solid var(--screen-border);
+  position: relative;
+}
+
+.base-panel__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--screen-primary), var(--screen-neon-purple));
+  box-shadow: 0 0 8px var(--screen-glow);
+}
+
+.base-panel--hero .base-panel__bar {
+  width: 4px;
+  background: linear-gradient(
+    180deg,
+    var(--screen-accent),
+    var(--screen-primary),
+    var(--screen-neon-purple)
+  );
 }
 
 .base-panel__title {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--screen-text);
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   white-space: nowrap;
-  text-shadow: 0 0 12px rgb(62 207 255 / 25%);
+}
+
+.base-panel--hero .base-panel__title {
+  font-size: 16px;
+  letter-spacing: 6px;
+  text-shadow: 0 0 16px var(--screen-glow);
 }
 
 .base-panel__decor {
   flex: 1;
   height: 1px;
-  max-width: 80px;
+  max-width: 72px;
   background: linear-gradient(90deg, transparent, var(--screen-primary));
+  opacity: 0.6;
 }
 
 .base-panel__decor--right {
@@ -112,7 +153,8 @@ defineProps<{
 
 .base-panel__body {
   flex: 1;
-  padding: 12px;
+  padding: 10px 12px 12px;
   min-height: 0;
+  background: linear-gradient(180deg, rgb(8 18 32 / 20%) 0%, transparent 100%);
 }
 </style>

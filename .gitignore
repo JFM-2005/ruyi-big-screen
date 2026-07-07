@@ -16,6 +16,9 @@ coverage/
 # Test artifacts
 test-results/
 playwright-report/
+*.zip
+artifacts/
+verify-screenshot.png
 
 # Environment (local overrides only)
 .env

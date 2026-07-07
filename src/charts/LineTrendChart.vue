@@ -20,25 +20,25 @@ const option = computed(() => ({
     trigger: 'axis',
     backgroundColor: chartTheme.tooltipBg,
     borderColor: chartTheme.tooltipBorder,
-    textStyle: { color: chartTheme.tooltipText },
+    textStyle: { color: chartTheme.tooltipText, fontSize: 12 },
   },
   grid: {
-    top: 30,
-    right: 20,
-    bottom: 30,
-    left: 50,
+    top: 28,
+    right: 16,
+    bottom: 28,
+    left: 48,
   },
   xAxis: {
     type: 'category',
     data: props.data.map((d) => d.time),
     axisLine: { lineStyle: { color: chartTheme.axisLine } },
-    axisLabel: { color: chartTheme.axisLabel, fontSize: 11 },
+    axisLabel: { color: chartTheme.axisLabel, fontSize: 10 },
     axisTick: { show: false },
   },
   yAxis: {
     type: 'value',
-    splitLine: { lineStyle: { color: chartTheme.splitLine } },
-    axisLabel: { color: chartTheme.axisLabel, fontSize: 11 },
+    splitLine: { lineStyle: { color: chartTheme.splitLine, type: 'dashed' } },
+    axisLabel: { color: chartTheme.axisLabel, fontSize: 10 },
   },
   series: [
     {
@@ -46,10 +46,10 @@ const option = computed(() => ({
       type: 'line',
       smooth: true,
       symbol: 'circle',
-      symbolSize: 6,
+      symbolSize: 5,
       data: props.data.map((d) => d.value),
       lineStyle: { color: chartTheme.primary, width: 2 },
-      itemStyle: { color: chartTheme.accent },
+      itemStyle: { color: chartTheme.primary, borderColor: chartTheme.accent, borderWidth: 1 },
       areaStyle: {
         color: {
           type: 'linear',
@@ -58,8 +58,8 @@ const option = computed(() => ({
           x2: 0,
           y2: 1,
           colorStops: [
-            { offset: 0, color: 'rgba(62, 207, 255, 0.32)' },
-            { offset: 1, color: 'rgba(62, 207, 255, 0.02)' },
+            { offset: 0, color: chartTheme.areaTop },
+            { offset: 1, color: chartTheme.areaBottom },
           ],
         },
       },

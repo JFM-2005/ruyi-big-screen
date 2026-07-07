@@ -29,6 +29,7 @@ onUnmounted(() => {
 
 <template>
   <div ref="containerRef" class="big-screen-layout">
+    <div class="big-screen-layout__vignette" aria-hidden="true" />
     <div ref="scaleWrapperRef" class="big-screen-layout__scale">
       <slot />
     </div>
@@ -41,12 +42,23 @@ onUnmounted(() => {
   height: 100vh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at center top, rgb(26 78 120 / 28%) 0%, transparent 48%),
-    radial-gradient(ellipse at center, #071a33 0%, var(--screen-bg-deep) 72%);
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(0 212 255 / 8%) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgb(123 97 255 / 6%) 0%, transparent 50%),
+    radial-gradient(ellipse at center, var(--screen-bg-mid) 0%, var(--screen-bg-deep) 72%);
+  position: relative;
+}
+
+.big-screen-layout__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 45%) 100%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .big-screen-layout__scale {
   position: relative;
   overflow: hidden;
+  z-index: 1;
 }
 </style>

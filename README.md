@@ -2,6 +2,12 @@
 
 教学型纯前端数据可视化大屏项目，帮助初学者从 0 到 1 学习数据大屏开发。
 
+## 预览
+
+![数据大屏](docs/screenshots/dashboard-1920x1080.png)
+
+> 1920×1080 指挥大屏布局 · 指挥中心标准蓝 + 深空 HUD 霓虹混合视觉 · 中心数据中枢拓扑图
+
 **仓库地址：** https://github.com/JFM-2005/data-big-screen
 
 ## 技术栈
@@ -20,19 +26,39 @@ npm install
 npm run dev
 ```
 
-浏览器访问：http://localhost:5173/
+浏览器访问：http://127.0.0.1:10001/
+
+## 更新 README 截图
+
+项目预览图保存在 `docs/screenshots/dashboard-1920x1080.png`，README 会自动引用该文件。
+
+先启动开发服务，再执行截图：
+
+```bash
+npm run dev
+npm run screenshot
+```
+
+也可使用：
+
+```bash
+npm run screenshot:dashboard
+```
+
+截图规格：1920×1080 视口 · 访问 `http://127.0.0.1:10001/` · 等待图表渲染与数据刷新后自动保存。
 
 ## 脚本命令
 
 | 命令 | 说明 |
 |------|------|
-| `npm run dev` | 启动开发服务器 |
+| `npm run dev` | 启动开发服务器（127.0.0.1:10001） |
 | `npm run build` | 生产构建 |
 | `npm run preview` | 预览构建产物 |
 | `npm run lint` | ESLint + Stylelint 检查 |
 | `npm run format` | Prettier 格式化 |
 | `npm run test` | 单元测试 |
 | `npm run test:e2e` | E2E 测试 |
+| `npm run screenshot` | 生成 README 预览截图 |
 
 ## 数据源切换
 
